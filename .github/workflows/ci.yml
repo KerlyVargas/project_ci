@@ -9,14 +9,16 @@ jobs:
     steps:
       - uses: actions/checkout@v3
 
-      - name: Instalar dependencias
+      - name: Install Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+
+      - name: Install dependencies
         run: npm install
 
-      - name: Configurar PATH de Jest
-        run: echo "$(npm bin)" >> $GITHUB_PATH
-
-      - name: Ejecutar pruebas
+      - name: Run tests
         run: npm test -- --coverage
 
-      - name: Auditoría de seguridad
+      - name: Audit
         run: npm audit
