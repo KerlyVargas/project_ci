@@ -1,4 +1,3 @@
-
 name: CI
 
 on: [push]
@@ -6,11 +5,18 @@ on: [push]
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v3
-      - name: Install
+
+      - name: Instalar dependencias
         run: npm install
-      - name: Test
-        run: npm test
-      - name: Audit
+
+      - name: Configurar PATH de Jest
+        run: echo "$(npm bin)" >> $GITHUB_PATH
+
+      - name: Ejecutar pruebas
+        run: npm test -- --coverage
+
+      - name: Auditoría de seguridad
         run: npm audit
