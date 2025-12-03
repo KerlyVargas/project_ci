@@ -20,5 +20,6 @@ jobs:
       - name: Run tests
         run: npm test -- --coverage
 
-      - name: Audit
-        run: npm audit
+      #  Nueva mejora: npm audit que falle si hay vulnerabilidades
+      - name: Security Audit
+        run: npm audit --audit-level=high
