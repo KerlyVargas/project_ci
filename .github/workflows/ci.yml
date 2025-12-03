@@ -17,9 +17,13 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Run tests
-        run: npm test -- --coverage
+      # Opcional: arreglar permisos de Jest
+      - name: Fix Jest permissions
+        run: chmod +x ./node_modules/.bin/jest
 
-      #  Nueva mejora: npm audit que falle si hay vulnerabilidades
+      - name: Run tests
+        run: npx jest --coverage
+
+      # Nueva mejora: npm audit que falle si hay vulnerabilidades
       - name: Security Audit
         run: npm audit --audit-level=high
